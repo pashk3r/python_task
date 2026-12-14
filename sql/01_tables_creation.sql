@@ -1,0 +1,17 @@
+-- parent
+CREATE TABLE IF NOT EXISTS rooms (
+	id INTEGER PRIMARY KEY,
+	name VARCHAR(15) NOT NULL
+);
+
+-- child
+CREATE TABLE IF NOT EXISTS students (
+	id INTEGER PRIMARY KEY,
+	birthday TIMESTAMP NOT NULL,
+	name VARCHAR(100) NOT NULL,
+	sex VARCHAR(1) NOT NULL CHECK (sex IN ('M', 'F')),
+	room INTEGER NOT NULL,
+	FOREIGN KEY (room) REFERENCES rooms (id)
+)
+
+
